@@ -403,6 +403,8 @@ final class AlertHelper {
 
     // MARK: - Error / Info Sheets
 
+    private static let inlineMessageLimit = 400
+
     static func showErrorSheet(
         title: String,
         message: String,
@@ -414,6 +416,7 @@ final class AlertHelper {
         alert.informativeText = errorInformativeText(message: message, recoverySuggestion: recoverySuggestion)
         alert.alertStyle = .critical
         alert.addButton(withTitle: String(localized: "OK"))
+
         present(alert, in: window)
     }
 

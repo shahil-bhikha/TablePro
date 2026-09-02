@@ -26,6 +26,7 @@ Themes color every content view and the window background. Themes made for earli
 Plugins signed by other developers stop loading, and HTML and XML export are removed.
 
 ### Added
+- Trino connections can set extra credentials and client tags from the Advanced tab, sent as request headers so gateways that route or authorize on them work.
 
 - Header, grid line, selection and focus colors in the theme editor. (#2791)
 - Light theme and Dark theme pickers in Settings > Appearance, plus New Theme Based On, Rename and Show in Finder. (#3395)
@@ -3325,6 +3326,7 @@ Find and Replace in the SQL editor, a Run button with more ways to run, and part
 ### Changed
 
 - AI Chat renders Markdown while the assistant reply streams, including open code blocks, instead of waiting for the reply to finish.
+- Trino connections no longer send a periodic `SELECT 1` health check. Trino runs over stateless HTTP with no connection to keep alive, so the probe added query load without benefit.
 
 ## [0.58.0] - 2026-07-18
 
